@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* CrewBloom tokens, read from crewbloom.com's own Elementor globals (8 Dec 2026) */
+@theme {
+  --color-lime: #a2c73e;
+  --color-sage: #a6b676;
+  --color-teal: #18343c;
+  --color-deep: #0f2329;
+  --color-night: #131313;
+  --color-ink: #1f2124;
+  --color-slate: #69727d;
+  --color-mist: #f4f6ef;
+  --color-line: #e3e7da;
+  --color-bad: #e5484d;
+  --color-warn: #f0a531;
+  --font-sans: "Instrument Sans", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+html { -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; }
+
+.display { font-weight: 700; letter-spacing: -0.045em; line-height: 0.98; }
+.h2 { font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; }
+.tabnum { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); }
+.hero-bg {
+  background:
+    radial-gradient(55% 70% at 88% 0%, rgba(162,199,62,.30), transparent 60%),
+    radial-gradient(45% 60% at 0% 100%, rgba(166,182,118,.16), transparent 60%),
+    #18343c;
+}
+.blog-bg { background: linear-gradient(115deg, #131313 0%, #3b4a1c 45%, #a2c73e 100%); }
+.dots-bg {
+  background-image: radial-gradient(rgba(162,199,62,.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+.flip { perspective: 1400px; }
+.flip-in { transform-style: preserve-3d; transition: transform .7s cubic-bezier(.22,1,.36,1); }
+.flip-in.on { transform: rotateY(180deg); }
+.face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.back { transform: rotateY(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
